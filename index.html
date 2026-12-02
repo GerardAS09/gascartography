@@ -1,4 +1,165 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerard A. Sullivan — GIS Technician &amp; Aviation GIS</title>
+<meta name="description" content="GIS Technician and UWF GIS graduate certificate candidate with a B.S. in Aviation Business Administration. Production GIS, cartography, and airport planning work.">
+<style>
+:root{
+  --paper:#fbfaf7; --ink:#14181b; --muted:#5d6b73; --rule:#e2ded4;
+  --panel:#f4f1ea; --accent:#9a5b1e; --accent-soft:#f0e3d2; --maxw:780px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#efece4;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:15.5px;line-height:1.62}
+#pf{max-width:var(--maxw);margin:0 auto;background:var(--paper);
+  border-left:1px solid var(--rule);border-right:1px solid var(--rule);min-height:100vh}
+#pf a{color:var(--accent);text-underline-offset:2px}
+.pf-topo{height:4px;background:linear-gradient(90deg,var(--accent) 0 96px,var(--ink) 96px 100%)}
+
+.pf-head{padding:34px 40px 22px;border-bottom:1px solid var(--rule)}
+.pf-name{margin:0;font-family:Georgia,"Iowan Old Style",serif;font-size:29px;
+  font-weight:400;letter-spacing:-.02em;line-height:1.1}
+.pf-name span{color:var(--accent)}
+.pf-role{margin:9px 0 0;font-size:10.5px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--muted)}
+
+nav.pf-nav{display:flex;flex-wrap:wrap;gap:26px;padding:0 40px;
+  border-bottom:1px solid var(--rule)}
+nav.pf-nav button{background:none;border:0;padding:15px 0 13px;cursor:pointer;
+  font:inherit;font-size:11px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+nav.pf-nav button:hover{color:var(--ink)}
+nav.pf-nav button.on{color:var(--ink);border-bottom-color:var(--accent)}
+nav.pf-nav button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+main.pf-main{padding:0}
+section.pf-view{display:none;padding:36px 40px 56px}
+section.pf-view.on{display:block}
+#v-home{padding:0}
+#v-home section.pf-view{padding:32px 40px 8px}
+
+h2.pf-h2{font-family:Georgia,"Iowan Old Style",serif;font-size:26px;font-weight:400;
+  letter-spacing:-.02em;margin:0 0 4px}
+.pf-sub{color:var(--muted);font-size:13px;letter-spacing:.02em;margin:0 0 30px;
+  padding-bottom:16px;border-bottom:1px solid var(--rule)}
+
+.pf-hero{padding:40px 40px 32px;border-bottom:1px solid var(--rule)}
+.pf-portrait{width:84px;height:84px;border-radius:50%;overflow:hidden;
+  background:var(--panel);margin-bottom:20px;box-shadow:0 0 0 1px var(--rule)}
+.pf-portrait img{width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block}
+.pf-hero h1{font-family:Georgia,"Iowan Old Style",serif;font-size:34px;font-weight:400;
+  line-height:1.14;letter-spacing:-.025em;margin:0 0 14px;max-width:21ch}
+.pf-hero h1 em{font-style:italic;color:var(--accent)}
+.pf-hero p{color:var(--muted);margin:0 0 22px;font-size:15.5px;max-width:54ch}
+
+.pf-cta{display:inline-block;background:var(--ink);color:var(--paper)!important;
+  font:inherit;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  padding:13px 20px;text-decoration:none;border:1px solid var(--ink);cursor:pointer}
+.pf-cta:hover{background:var(--accent);border-color:var(--accent)}
+.pf-cta.ghost{background:transparent;color:var(--ink)!important;border-color:var(--rule);margin-left:6px}
+.pf-cta.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)!important}
+
+.pf-stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule);background:var(--panel)}
+.pf-stats div{padding:16px 10px;text-align:center;border-right:1px solid var(--rule)}
+.pf-stats div:last-child{border-right:0}
+.pf-stats b{display:block;font-family:Georgia,serif;font-size:23px;font-weight:400}
+.pf-stats span{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+.pf-course{margin:0 0 44px}
+.pf-course-h{padding-left:14px;border-left:2px solid var(--accent);margin-bottom:18px}
+.pf-course-h h3{font-family:Georgia,serif;font-size:19px;font-weight:400;margin:0;letter-spacing:-.01em}
+.pf-course-h p{margin:4px 0 0;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.pf-fav{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;background:var(--accent-soft);color:var(--accent);
+  padding:3px 7px;margin-left:8px;vertical-align:3px}
+
+.pf-card{background:var(--paper);border:1px solid var(--rule);margin-bottom:18px;display:flex;flex-direction:column}
+.pf-card.lead{border-color:var(--ink)}
+.pf-card img{width:100%;height:250px;object-fit:cover;object-position:top center;
+  display:block;background:var(--panel);border-bottom:1px solid var(--rule)}
+.pf-card-body{padding:18px 20px 20px}
+.pf-tag{font-size:9.5px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--accent)}
+.pf-card h4{font-family:Georgia,serif;font-size:19px;font-weight:400;line-height:1.28;
+  margin:7px 0 9px;letter-spacing:-.01em}
+.pf-card p{margin:0 0 13px;font-size:14px;color:#41505a}
+.pf-tools{font-size:11.5px;color:var(--muted);border-top:1px solid var(--rule);
+  padding-top:9px;margin:0 0 11px}
+.pf-tools b{color:var(--ink);font-size:9px;letter-spacing:.15em;text-transform:uppercase;font-weight:800}
+a.pf-src{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+
+.pf-prose p{margin:0 0 17px;font-size:15.5px;max-width:62ch}
+.pf-prose h3{font-family:Georgia,serif;font-size:16px;font-weight:400;margin:30px 0 10px;
+  padding-top:18px;border-top:1px solid var(--rule);max-width:62ch}
+.pf-prose ul{margin:0 0 18px;padding-left:18px;max-width:62ch}
+.pf-prose li{margin-bottom:7px;font-size:14.5px;color:#3d4b54}
+.pf-pull{font-family:Georgia,serif;font-style:italic;font-size:21px;line-height:1.4;
+  border-left:2px solid var(--accent);padding:6px 0 6px 20px;margin:26px 0!important;max-width:56ch!important}
+
+.pf-note{background:var(--panel);border-left:2px solid var(--muted);padding:12px 15px;
+  font-size:12.5px;color:var(--muted);margin:22px 0}
+
+.pf-r-contact{border-top:1px solid var(--rule);font-size:13px;color:var(--muted);padding:12px 0}
+.pf-r-h{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+  margin:30px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--ink)}
+.pf-r-sum{font-size:14px;color:#41505a;margin:0 0 4px;max-width:66ch}
+.pf-r-skills div{font-size:13px;color:#41505a;margin-bottom:7px;padding-left:0}
+.pf-r-skills b{color:var(--ink);font-weight:700}
+.pf-job{margin-bottom:20px}
+.pf-job-t{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  padding-bottom:3px;border-bottom:1px solid var(--rule)}
+.pf-job-t b{font-size:14.5px;font-weight:700}
+.pf-job-t span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.pf-job i{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin:5px 0 8px}
+.pf-job ul{margin:0;padding-left:17px}
+.pf-job li{font-size:13.5px;color:#41505a;margin-bottom:5px}
+.pf-edu div{display:flex;justify-content:space-between;gap:18px;padding:12px 0;
+  border-bottom:1px solid var(--rule);font-size:13.5px}
+.pf-edu div:last-child{border-bottom:0}
+.pf-edu b{font-weight:700;max-width:58%}
+.pf-edu span{font-size:12px;color:var(--muted);text-align:right;line-height:1.45}
+
+.pf-cbig{display:block;text-align:center;background:var(--ink);color:var(--paper)!important;
+  text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  padding:18px;margin:0 0 26px;border:1px solid var(--ink)}
+.pf-cbig:hover{background:var(--accent);border-color:var(--accent)}
+.pf-crow{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:13.5px}
+.pf-crow b{flex:0 0 108px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);font-weight:700;padding-top:3px}
+.pf-crow span,.pf-crow a{flex:1;word-break:break-word}
+
+.pf-foot{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;
+  padding:20px 40px;border-top:1px solid var(--rule);font-size:10.5px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--panel)}
+
+@media (max-width:620px){
+  .pf-head{padding:26px 22px 18px}
+  nav.pf-nav{padding:0 22px;gap:18px}
+  section.pf-view,#v-home section.pf-view{padding:26px 22px 40px}
+  #v-home{padding:0}
+  .pf-hero{padding:28px 22px 24px}
+  .pf-hero h1{font-size:27px}
+  .pf-foot{padding:18px 22px}
+  .pf-crow b{flex:0 0 84px}
+  .pf-card img{height:200px}
+  .pf-edu div{flex-direction:column;gap:4px}
+  .pf-edu b{max-width:100%}
+  .pf-edu span{text-align:left}
+}
+@media print{
+  body{background:#fff}
+  #pf{border:0;max-width:none}
+  nav.pf-nav{display:none}
+  section.pf-view{display:block!important}
+  .pf-card,.pf-job{break-inside:avoid}
+}
+</style>
+</head>
+<body>
 <div id="pf">
   <div class="pf-topo"></div>
 
@@ -430,5 +591,29 @@
   </footer>
 </div>
 
+<script>
+  (function(){
+    var views = document.querySelectorAll('main > section.pf-view');
+    function show(v){
+      views.forEach(function(s){ s.classList.toggle('on', s.id === 'v-' + v); });
+      document.querySelectorAll('nav.pf-nav button').forEach(function(b){
+        b.classList.toggle('on', b.dataset.v === v);
+      });
+      window.scrollTo(0,0);
+    }
+    document.getElementById('pfnav').addEventListener('click', function(e){
+      var b = e.target.closest('button');
+      if (b) show(b.dataset.v);
+    });
+    document.querySelectorAll('[data-go]').forEach(function(el){
+      el.addEventListener('click', function(e){
+        e.preventDefault();
+        show(el.dataset.go);
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
 
 
